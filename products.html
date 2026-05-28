@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Product Range — North West Wholesale</title>
+<meta name="description" content="Confectionery, crisps & snacks, soft drinks, ambient, chilled & frozen groceries, toiletries, household & pets and catering — all from North West Wholesale." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a2657;--navy-deep:#061a3d;
+    --cyan:#2dc4f3;--cyan-bright:#4dd3ff;--cyan-soft:#bfeaf9;
+    --white:#ffffff;--bg:#f4f7fb;--ink:#0a1932;--muted:#5b6a85;
+    --line:rgba(10,38,87,.08);
+    --shadow:0 30px 60px -20px rgba(10,38,87,.25);
+    --shadow-sm:0 10px 30px -10px rgba(10,38,87,.18);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter','Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1280px;margin:0 auto;padding:0 32px}
+  .display{font-family:'Archivo Black',sans-serif;font-weight:900;letter-spacing:-0.025em;line-height:0.95;text-transform:uppercase}
+  .eyebrow{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--cyan);display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--cyan);display:inline-block}
+
+  /* Topbar */
+  .topbar{background:var(--navy-deep);color:#dbe6fb;font-size:13px;padding:10px 0;position:relative;z-index:80}
+  .topbar .container{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .topbar a{display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+  .topbar a:hover{color:var(--cyan-bright)}
+  .topbar .badge{background:linear-gradient(135deg,var(--cyan),var(--cyan-bright));color:var(--navy-deep);font-weight:700;padding:3px 10px;border-radius:30px;font-size:11px;letter-spacing:.08em}
+
+  /* Nav */
+  .nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line);transition:padding .25s ease}
+  .nav .container{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px;gap:24px}
+  .nav.scrolled .container{padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{height:48px;width:auto;transition:transform .3s ease}
+  .brand:hover img{transform:scale(1.04)}
+  .menu{display:flex;align-items:center;gap:8px}
+  .menu a{position:relative;padding:10px 16px;border-radius:12px;font-weight:600;font-size:14.5px;color:var(--navy);transition:color .25s,background .25s}
+  .menu a::after{content:"";position:absolute;left:16px;right:16px;bottom:4px;height:2px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+  .menu a:hover::after{transform:scaleX(1)}
+  .cta{background:var(--navy);color:#fff!important;padding:12px 22px!important;border-radius:999px!important;font-weight:700!important;box-shadow:0 8px 24px -10px rgba(10,38,87,.6);transition:transform .25s,background .25s}
+  .cta:hover{background:var(--cyan);color:var(--navy-deep)!important;transform:translateY(-2px)}
+  .cta::after{display:none!important}
+  .burger{display:none;background:none;border:none;cursor:pointer;width:44px;height:44px;align-items:center;justify-content:center;border-radius:12px}
+  .burger span{display:block;width:22px;height:2px;background:var(--navy);position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:var(--navy);transition:transform .3s}
+  .burger span::before{top:-7px}
+  .burger span::after{top:7px}
+
+  /* Hero header */
+  .page-hero{
+    position:relative;padding:90px 0 60px;overflow:hidden;
+    background:
+      radial-gradient(900px 600px at 90% 0%, rgba(45,196,243,.20), transparent 60%),
+      radial-gradient(700px 500px at -10% 100%, rgba(10,38,87,.10), transparent 60%),
+      var(--bg);
+  }
+  .page-hero h1{font-size:clamp(48px,8vw,128px);color:var(--navy)}
+  .page-hero h1 .accent{background:linear-gradient(120deg,var(--cyan),var(--cyan-bright) 60%,var(--navy));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+  .page-hero p{margin-top:24px;font-size:20px;color:var(--muted);max-width:680px}
+  .hero-meta{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;color:var(--navy);box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;gap:8px}
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+
+  /* Sticky filter bar */
+  .filter-bar{
+    position:sticky;top:78px;z-index:60;background:rgba(244,247,251,.92);
+    backdrop-filter:blur(14px);padding:18px 0;border-bottom:1px solid var(--line);
+  }
+  .chips{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .chips a{
+    padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);
+    font-size:13.5px;font-weight:600;color:var(--navy);
+    transition:transform .2s,background .2s,color .2s,border-color .2s;
+    box-shadow:var(--shadow-sm);
+  }
+  .chips a:hover{transform:translateY(-2px);border-color:var(--cyan);color:var(--navy-deep)}
+
+  /* Category sections */
+  section.cat-section{padding:90px 0;position:relative}
+  .cat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:36px;flex-wrap:wrap}
+  .cat-head h2{font-size:clamp(38px,5vw,72px);color:var(--navy)}
+  .cat-head .meta{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+  /* Product grid */
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .prod{
+    background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+    transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease;
+    position:relative;display:flex;flex-direction:column;
+    box-shadow:var(--shadow-sm);
+  }
+  .prod:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+  .prod .img-wrap{
+    aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+  }
+  .prod .img-wrap::before{
+    content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.4),transparent 70%);
+  }
+  .prod .img-wrap .glyph{
+    font-family:'Archivo Black',sans-serif;font-size:88px;color:rgba(255,255,255,.92);
+    text-shadow:0 6px 30px rgba(0,0,0,.18);position:relative;z-index:1;
+    transition:transform .4s ease;
+  }
+  .prod:hover .img-wrap .glyph{transform:scale(1.08) rotate(-3deg)}
+  .prod .body{padding:18px 18px 20px}
+  .prod .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+  .prod h4{font-size:17px;color:var(--navy);margin-top:6px;letter-spacing:-.01em;line-height:1.25}
+  .prod p{color:var(--muted);font-size:13.5px;margin-top:8px;line-height:1.5}
+  .prod .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .prod .foot .qty{font-size:12px;color:var(--muted)}
+  .prod .foot .add{
+    width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;
+    transition:background .25s,transform .25s;
+  }
+  .prod .foot .add:hover{background:var(--cyan);color:var(--navy-deep);transform:rotate(90deg)}
+
+  /* Category badge for the strip */
+  .cat-strip{
+    border-radius:24px;padding:30px 36px;color:#fff;
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:30px;gap:20px;flex-wrap:wrap;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .cat-strip::before{
+    content:"";position:absolute;inset:auto -10% -50% auto;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);
+  }
+  .cat-strip .left{position:relative;z-index:1}
+  .cat-strip .label{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:700}
+  .cat-strip .name{font-family:'Archivo Black',sans-serif;font-size:36px;margin-top:4px;letter-spacing:-.02em}
+  .cat-strip .desc{margin-top:8px;color:rgba(255,255,255,.8);font-size:14.5px;max-width:520px}
+  .cat-strip .count{
+    position:relative;z-index:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+    padding:14px 22px;border-radius:18px;font-family:'Archivo Black',sans-serif;font-size:28px;
+  }
+  .cat-strip .count small{display:block;font-family:'Inter';font-weight:600;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:2px}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.show{opacity:1;transform:translateY(0)}
+  .reveal.d1{transition-delay:.06s}
+  .reveal.d2{transition-delay:.12s}
+  .reveal.d3{transition-delay:.18s}
+  .reveal.d4{transition-delay:.24s}
+
+  /* CTA band */
+  .cta-band{
+    margin:60px 0 0;
+    background:linear-gradient(135deg,var(--navy-deep),var(--navy),#0e3a82);
+    border-radius:var(--radius);padding:60px 50px;color:#fff;
+    display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;position:relative;overflow:hidden;
+  }
+  .cta-band::before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(45,196,243,.28),transparent 70%);right:-150px;bottom:-200px}
+  .cta-band h3{font-family:'Archivo Black',sans-serif;font-size:clamp(32px,4vw,52px);letter-spacing:-.02em;line-height:1;text-transform:uppercase}
+  .cta-band p{color:#cfdcf3;margin-top:14px;max-width:520px}
+  .cta-actions{display:flex;gap:14px;justify-content:flex-end;flex-wrap:wrap;position:relative;z-index:1}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .25s,box-shadow .25s,background .25s,color .25s;cursor:pointer;border:none}
+  .btn-primary{background:var(--cyan);color:var(--navy-deep);box-shadow:0 18px 40px -16px rgba(45,196,243,.6)}
+  .btn-primary:hover{transform:translateY(-3px);background:#fff}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
+  .btn-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-3px)}
+  .arrow{transition:transform .25s}
+  .btn:hover .arrow{transform:translateX(4px)}
+
+  /* Footer */
+  footer{background:var(--navy-deep);color:#bcd1f3;padding:80px 0 30px}
+  .ft-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+  .ft-brand img{height:54px;filter:brightness(0) invert(1);margin-bottom:18px}
+  .ft-brand p{font-size:14px;color:#9fb4d6;max-width:320px;line-height:1.7}
+  .ft-col h5{color:#fff;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+  .ft-col a{display:block;font-size:14px;margin-bottom:10px;color:#bcd1f3;transition:color .2s,padding .2s}
+  .ft-col a:hover{color:var(--cyan-bright);padding-left:5px}
+  .ft-bottom{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#7a8eb0}
+  .ft-store{display:flex;gap:12px;flex-direction:column}
+  .ft-store img{height:42px}
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .prod-grid{grid-template-columns:repeat(3,1fr)}
+    .menu{display:none}
+    .burger{display:inline-flex}
+    .menu.open{display:flex;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:14px 16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+    .menu.open a{padding:14px;border-radius:10px}
+    .menu.open a::after{display:none}
+    .filter-bar{top:74px}
+    .cta-band{grid-template-columns:1fr;padding:40px 32px}
+    .cta-actions{justify-content:flex-start}
+    .ft-grid{grid-template-columns:1fr 1fr;gap:32px}
+  }
+  @media (max-width:680px){
+    .prod-grid{grid-template-columns:repeat(2,1fr)}
+    .container{padding:0 22px}
+    section.cat-section{padding:60px 0}
+    .ft-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+      <a href="tel:+441704320600"><span>&#9742;</span> +44 1704 320600</a>
+      <a href="mailto:sales@northwestwholesale.co.uk"><span>&#9993;</span> sales@northwestwholesale.co.uk</a>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <span class="badge">Lancashire · Est. UK</span>
+      <a href="https://northwestwholesale.b2b.store/" target="_blank">Order online &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="container">
+    <a href="index.html" class="brand"><img src="https://northwestwholesale.co.uk/images/logo/NWW.png" alt="North West Wholesale" /></a>
+    <nav class="menu" id="menu">
+      <a href="index.html#about">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="products.html">Products</a>
+      <a href="index.html#app">Online Ordering</a>
+      <a href="index.html#contact" class="cta">Get a Quote</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Our Product Range</span>
+    <h1 class="display" style="margin-top:18px">Nine<br/>categories,<br/><span class="accent">one supplier.</span></h1>
+    <p>Our core range is increasing week by week. From confectionery and snacks to chilled and frozen groceries — purchased direct from manufacturers and ready for delivery or click-and-collect from our Lancashire depot.</p>
+    <div class="hero-meta">
+      <div class="pill"><span class="dot"></span> Direct from manufacturer</div>
+      <div class="pill"><span class="dot"></span> Buying-group prices</div>
+      <div class="pill"><span class="dot"></span> Click &amp; Collect or delivery</div>
+      <div class="pill"><span class="dot"></span> Short-dated &amp; clearance lots</div>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY FILTER -->
+<div class="filter-bar">
+  <div class="container">
+    <div class="chips">
+      <a href="#confectionery">Confectionery</a>
+      <a href="#crisps">Crisps &amp; Snacks</a>
+      <a href="#drinks">Soft Drinks</a>
+      <a href="#ambient">Ambient</a>
+      <a href="#chilled">Chilled</a>
+      <a href="#frozen">Frozen</a>
+      <a href="#toiletries">Toiletries</a>
+      <a href="#household">Household &amp; Pets</a>
+      <a href="#catering">Catering</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONFECTIONERY ============ -->
+<section class="cat-section" id="confectionery">
+  <div class="container">
+    <div class="cat-strip reveal" style="background:linear-gradient(135deg,#e85f7a,#c93a5b)">
+      <div class="left">
+        <div class="label">01 · Sweet stuff</div>
+        <div class="name">Confectionery</div>
+        <div class="desc">Chocolate bars, sharing bags, kids' favourites and pick-and-mix singles — from Swizzels, Mars, Mondelez, Nestle and Kellanova.</div>
+      </div>
+      <div class="count">48<small>SKUs in core range</small></div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod reveal d1"><div class="img-wrap" style="background:linear-gradient(135deg,#ffd1dc,#e85f7a)"><span class="glyph">🍫</span></div><div class="body"><span class="tag">Chocolate</span><h4>Cadbury Dairy Milk 110g</h4><p>Sharing bar · Case of 18</p><div class="foot"><span class="qty">Case · 18</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d2"><div class="img-wrap" style="background:linear-gradient(135deg,#ffe1c7,#e07a3a)"><span class="glyph">🍬</span></div><div class="body"><span class="tag">Pick-mix</span><h4>Swizzels Drumstick Squashies</h4><p>Hanging bag · Case of 10</p><div class="foot"><span class="qty">Case · 10</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d3"><div class="img-wrap" style="background:linear-gradient(135deg,#fed9a8,#e0922a)"><span class="glyph">🧁</span></div><div class="body"><span class="tag">Biscuit</span><h4>McVitie's Chocolate Digestives</h4><p>300g · Case of 12</p><div class="foot"><span class="qty">Case · 12</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d4"><div class="img-wrap" style="background:linear-gradient(135deg,#fdb9d5,#d34b8a)"><span class="glyph">🍭</span></div><div class="body"><span class="tag">Hard sweets</span><h4>Haribo Starmix</h4><p>140g · Case of 12</p><div class="foot"><span class="qty">Case · 12</span><button class="add">+</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRISPS & SNACKS ============ -->
+<section class="cat-section" id="crisps" style="background:#fff">
+  <div class="container">
+    <div class="cat-strip reveal" style="background:linear-gradient(135deg,#f8a951,#e26d2c)">
+      <div class="left">
+        <div class="label">02 · Savoury</div>
+        <div class="name">Crisps &amp; Snacks</div>
+        <div class="desc">Single-serve, multipacks and sharing bags from Walkers, Pringles, KP and beyond.</div>
+      </div>
+      <div class="count">52<small>SKUs in core range</small></div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod reveal d1"><div class="img-wrap" style="background:linear-gradient(135deg,#ffe0a8,#e08a2a)"><span class="glyph">🥔</span></div><div class="body"><span class="tag">Crisps</span><h4>Walkers Cheese &amp; Onion</h4><p>32.5g · Case of 32</p><div class="foot"><span class="qty">Case · 32</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d2"><div class="img-wrap" style="background:linear-gradient(135deg,#fec094,#d56a2a)"><span class="glyph">🍿</span></div><div class="body"><span class="tag">Sharing</span><h4>Pringles Original</h4><p>200g tube · Case of 12</p><div class="foot"><span class="qty">Case · 12</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d3"><div class="img-wrap" style="background:linear-gradient(135deg,#ffd596,#e3902f)"><span class="glyph">🥜</span></div><div class="body"><span class="tag">Nuts</span><h4>KP Original Salted Peanuts</h4><p>50g · Case of 24</p><div class="foot"><span class="qty">Case · 24</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d4"><div class="img-wrap" style="background:linear-gradient(135deg,#fcb874,#c95c1a)"><span class="glyph">🌽</span></div><div class="body"><span class="tag">Crisps</span><h4>Doritos Cool Original</h4><p>150g · Case of 12</p><div class="foot"><span class="qty">Case · 12</span><button class="add">+</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOFT DRINKS ============ -->
+<section class="cat-section" id="drinks">
+  <div class="container">
+    <div class="cat-strip reveal" style="background:linear-gradient(135deg,#2dc4f3,#0a86b8)">
+      <div class="left">
+        <div class="label">03 · Refreshment</div>
+        <div class="name">Soft Drinks</div>
+        <div class="desc">Big-brand carbonates, juices, water, energy and sports — Coca-Cola, Britvic, AG Barr, Boost and Carabao.</div>
+      </div>
+      <div class="count">64<small>SKUs in core range</small></div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod reveal d1"><div class="img-wrap" style="background:linear-gradient(135deg,#c5e9ff,#3aa8e5)"><span class="glyph">🥤</span></div><div class="body"><span class="tag">Cola</span><h4>Coca-Cola Original 330ml</h4><p>Can · Case of 24</p><div class="foot"><span class="qty">Case · 24</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d2"><div class="img-wrap" style="background:linear-gradient(135deg,#bce4f2,#2da5cb)"><span class="glyph">🍊</span></div><div class="body"><span class="tag">Carbonate</span><h4>Fanta Orange</h4><p>500ml · Case of 12</p><div class="foot"><span class="qty">Case · 12</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d3"><div class="img-wrap" style="background:linear-gradient(135deg,#a8ddf2,#1d8fb8)"><span class="glyph">💧</span></div><div class="body"><span class="tag">Water</span><h4>Buxton Still Water</h4><p>500ml · Case of 24</p><div class="foot"><span class="qty">Case · 24</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d4"><div class="img-wrap" style="background:linear-gradient(135deg,#cce9f7,#3998c1)"><span class="glyph">⚡</span></div><div class="body"><span class="tag">Energy</span><h4>Boost Energy Original</h4><p>250ml · Case of 24</p><div class="foot"><span class="qty">Case · 24</span><button class="add">+</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AMBIENT ============ -->
+<section class="cat-section" id="ambient" style="background:#fff">
+  <div class="container">
+    <div class="cat-strip reveal" style="background:linear-gradient(135deg,#5fcf80,#2f8d4c)">
+      <div class="left">
+        <div class="label">04 · Cupboard</div>
+        <div class="name">Groceries · Ambient</div>
+        <div class="desc">Pasta, sauces, canned goods, breakfast cereals, condiments and store-cupboard essentials.</div>
+      </div>
+      <div class="count">86<small>SKUs in core range</small></div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod reveal d1"><div class="img-wrap" style="background:linear-gradient(135deg,#d2efd9,#3da557)"><span class="glyph">🥫</span></div><div class="body"><span class="tag">Canned</span><h4>Heinz Baked Beans</h4><p>415g · Case of 24</p><div class="foot"><span class="qty">Case · 24</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d2"><div class="img-wrap" style="background:linear-gradient(135deg,#caead0,#3aa15a)"><span class="glyph">🍝</span></div><div class="body"><span class="tag">Pasta</span><h4>Napolina Spaghetti</h4><p>500g · Case of 12</p><div class="foot"><span class="qty">Case · 12</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d3"><div class="img-wrap" style="background:linear-gradient(135deg,#bce5c5,#2c8f48)"><span class="glyph">🥣</span></div><div class="body"><span class="tag">Cereal</span><h4>Kellogg's Cornflakes</h4><p>500g · Case of 10</p><div class="foot"><span class="qty">Case · 10</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d4"><div class="img-wrap" style="background:linear-gradient(135deg,#d6f1de,#48a564)"><span class="glyph">🍯</span></div><div class="body"><span class="tag">Sauce</span><h4>Heinz Tomato Ketchup</h4><p>460g · Case of 10</p><div class="foot"><span class="qty">Case · 10</span><button class="add">+</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHILLED ============ -->
+<section class="cat-section" id="chilled">
+  <div class="container">
+    <div class="cat-strip reveal" style="background:linear-gradient(135deg,#8ad6f0,#3a9ecd)">
+      <div class="left">
+        <div class="label">05 · Fresh</div>
+        <div class="name">Groceries · Chilled</div>
+        <div class="desc">Dairy, meat, ready meals, sandwiches and chilled deserts — temperature-controlled from depot to door.</div>
+      </div>
+      <div class="count">38<small>SKUs in core range</small></div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod reveal d1"><div class="img-wrap" style="background:linear-gradient(135deg,#d6edfa,#3697c0)"><span class="glyph">🧀</span></div><div class="body"><span class="tag">Dairy</span><h4>Cathedral City Mature</h4><p>350g · Case of 8</p><div class="foot"><span class="qty">Case · 8</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d2"><div class="img-wrap" style="background:linear-gradient(135deg,#cae8f5,#2a8db5)"><span class="glyph">🥛</span></div><div class="body"><span class="tag">Dairy</span><h4>Cravendale Whole Milk</h4><p>2L · Case of 6</p><div class="foot"><span class="qty">Case · 6</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d3"><div class="img-wrap" style="background:linear-gradient(135deg,#bde2f0,#1e85af)"><span class="glyph">🥪</span></div><div class="body"><span class="tag">Ready</span><h4>Ginsters Cornish Pasty</h4><p>180g · Case of 12</p><div class="foot"><span class="qty">Case · 12</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d4"><div class="img-wrap" style="background:linear-gradient(135deg,#cae7f4,#3795bc)"><span class="glyph">🍮</span></div><div class="body"><span class="tag">Desert</span><h4>Mller Corner Strawberry</h4><p>150g · Case of 12</p><div class="foot"><span class="qty">Case · 12</span><button class="add">+</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FROZEN ============ -->
+<section class="cat-section" id="frozen" style="background:#fff">
+  <div class="container">
+    <div class="cat-strip reveal" style="background:linear-gradient(135deg,#7c8df0,#4051c2)">
+      <div class="left">
+        <div class="label">06 · Sub-zero</div>
+        <div class="name">Groceries · Frozen</div>
+        <div class="desc">Ice cream, frozen meals, pizza, fries and frozen meat — kept solid until it reaches your freezer.</div>
+      </div>
+      <div class="count">42<small>SKUs in core range</small></div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod reveal d1"><div class="img-wrap" style="background:linear-gradient(135deg,#d4daf9,#4d5eca)"><span class="glyph">🍦</span></div><div class="body"><span class="tag">Ice cream</span><h4>Magnum Classic</h4><p>Box of 3 · Case of 12</p><div class="foot"><span class="qty">Case · 12</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d2"><div class="img-wrap" style="background:linear-gradient(135deg,#cad1f6,#4253c0)"><span class="glyph">🍕</span></div><div class="body"><span class="tag">Frozen</span><h4>Chicago Town Pepperoni</h4><p>305g · Case of 12</p><div class="foot"><span class="qty">Case · 12</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d3"><div class="img-wrap" style="background:linear-gradient(135deg,#c0c9f3,#3849b6)"><span class="glyph">🍟</span></div><div class="body"><span class="tag">Frozen</span><h4>McCain Home Chips</h4><p>1.5kg · Case of 4</p><div class="foot"><span class="qty">Case · 4</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d4"><div class="img-wrap" style="background:linear-gradient(135deg,#d1d7f7,#5263d0)"><span class="glyph">🥧</span></div><div class="body"><span class="tag">Frozen</span><h4>Birds Eye Fish Fingers</h4><p>10 pack · Case of 12</p><div class="foot"><span class="qty">Case · 12</span><button class="add">+</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOILETRIES ============ -->
+<section class="cat-section" id="toiletries">
+  <div class="container">
+    <div class="cat-strip reveal" style="background:linear-gradient(135deg,#f5d35a,#d09c1a)">
+      <div class="left">
+        <div class="label">07 · Personal care</div>
+        <div class="name">Toiletries</div>
+        <div class="desc">Shampoo, soap, deodorant, oral care and grooming essentials at competitive trade prices.</div>
+      </div>
+      <div class="count">36<small>SKUs in core range</small></div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod reveal d1"><div class="img-wrap" style="background:linear-gradient(135deg,#fce9a6,#d4a528)"><span class="glyph">🧴</span></div><div class="body"><span class="tag">Hair</span><h4>Head &amp; Shoulders Classic</h4><p>250ml · Case of 6</p><div class="foot"><span class="qty">Case · 6</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d2"><div class="img-wrap" style="background:linear-gradient(135deg,#fbe39a,#cc9819)"><span class="glyph">🧼</span></div><div class="body"><span class="tag">Body</span><h4>Imperial Leather Original</h4><p>4 pack · Case of 12</p><div class="foot"><span class="qty">Case · 12</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d3"><div class="img-wrap" style="background:linear-gradient(135deg,#fae09b,#c89220)"><span class="glyph">🪥</span></div><div class="body"><span class="tag">Oral</span><h4>Colgate Total Original</h4><p>100ml · Case of 12</p><div class="foot"><span class="qty">Case · 12</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d4"><div class="img-wrap" style="background:linear-gradient(135deg,#fde5a0,#d4a425)"><span class="glyph">🌸</span></div><div class="body"><span class="tag">Deodorant</span><h4>Sure Cotton 48hr</h4><p>250ml · Case of 6</p><div class="foot"><span class="qty">Case · 6</span><button class="add">+</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOUSEHOLD & PETS ============ -->
+<section class="cat-section" id="household" style="background:#fff">
+  <div class="container">
+    <div class="cat-strip reveal" style="background:linear-gradient(135deg,#b07cef,#6b3ec2)">
+      <div class="left">
+        <div class="label">08 · Home</div>
+        <div class="name">Household &amp; Pets</div>
+        <div class="desc">Cleaning, laundry, kitchen roll, foils, and pet food — everything to keep the household running.</div>
+      </div>
+      <div class="count">44<small>SKUs in core range</small></div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod reveal d1"><div class="img-wrap" style="background:linear-gradient(135deg,#e0c9f7,#7b4dc8)"><span class="glyph">🧽</span></div><div class="body"><span class="tag">Cleaning</span><h4>Fairy Original Washing Up</h4><p>433ml · Case of 10</p><div class="foot"><span class="qty">Case · 10</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d2"><div class="img-wrap" style="background:linear-gradient(135deg,#d5bdf0,#693cc0)"><span class="glyph">🧻</span></div><div class="body"><span class="tag">Paper</span><h4>Andrex Classic Clean</h4><p>9 roll · Case of 5</p><div class="foot"><span class="qty">Case · 5</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d3"><div class="img-wrap" style="background:linear-gradient(135deg,#dbc4f4,#7546c4)"><span class="glyph">🐕</span></div><div class="body"><span class="tag">Pet</span><h4>Pedigree Adult Mixer</h4><p>1.6kg · Case of 4</p><div class="foot"><span class="qty">Case · 4</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d4"><div class="img-wrap" style="background:linear-gradient(135deg,#d2b8ec,#5d34b4)"><span class="glyph">🐈</span></div><div class="body"><span class="tag">Pet</span><h4>Whiskas Tuna Pouches</h4><p>12 pack · Case of 4</p><div class="foot"><span class="qty">Case · 4</span><button class="add">+</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATERING ============ -->
+<section class="cat-section" id="catering">
+  <div class="container">
+    <div class="cat-strip reveal" style="background:linear-gradient(135deg,#0a2657,#061a3d)">
+      <div class="left">
+        <div class="label">09 · Trade</div>
+        <div class="name">Catering</div>
+        <div class="desc">Bulk catering packs, take-away supplies and consumables for cafes, fast-food and food service.</div>
+      </div>
+      <div class="count">28<small>SKUs in core range</small></div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod reveal d1"><div class="img-wrap" style="background:linear-gradient(135deg,#c5d1e8,#3a5294)"><span class="glyph">🥡</span></div><div class="body"><span class="tag">Takeaway</span><h4>Brown Kraft Food Box</h4><p>Medium · Pack of 200</p><div class="foot"><span class="qty">Pack · 200</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d2"><div class="img-wrap" style="background:linear-gradient(135deg,#b8c8e3,#2d4684)"><span class="glyph">🥤</span></div><div class="body"><span class="tag">Drinkware</span><h4>Single-Wall Paper Cups 8oz</h4><p>Pack of 1000</p><div class="foot"><span class="qty">Pack · 1000</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d3"><div class="img-wrap" style="background:linear-gradient(135deg,#bbcae5,#365190)"><span class="glyph">🍳</span></div><div class="body"><span class="tag">Bulk</span><h4>Vegetable Oil 20L</h4><p>20L Drum</p><div class="foot"><span class="qty">Drum · 20L</span><button class="add">+</button></div></div></div>
+      <div class="prod reveal d4"><div class="img-wrap" style="background:linear-gradient(135deg,#c7d4ea,#42598f)"><span class="glyph">🧂</span></div><div class="body"><span class="tag">Bulk</span><h4>Saxa Table Salt</h4><p>3kg · Case of 6</p><div class="foot"><span class="qty">Case · 6</span><button class="add">+</button></div></div></div>
+    </div>
+
+    <!-- CTA BAND -->
+    <div class="cta-band reveal">
+      <div>
+        <h3>Can't see what you need?</h3>
+        <p>Our core range grows week by week. If there's a product you'd like us to stock, just ask — we buy direct from manufacturers across grocery, ambient, chilled, frozen, soft drinks, confectionery, toiletries, household and catering.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="index.html#contact" class="btn btn-primary">Get a quote <span class="arrow">&rarr;</span></a>
+        <a href="https://northwestwholesale.b2b.store/" target="_blank" class="btn btn-ghost">Order online &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <img src="https://northwestwholesale.co.uk/images/logo/NWW.png" alt="North West Wholesale" />
+        <p>Independently owned delivered wholesale business based in Lancashire — supplying independent retail, convenience and food outlets, with full export capability from Liverpool docks.</p>
+      </div>
+      <div class="ft-col">
+        <h5>Pages</h5>
+        <a href="index.html#about">About</a>
+        <a href="index.html#services">Retail</a>
+        <a href="index.html#services">Export</a>
+        <a href="products.html">Product Range</a>
+        <a href="index.html#app">Online Ordering</a>
+        <a href="index.html#contact">Contact Us</a>
+      </div>
+      <div class="ft-col">
+        <h5>Categories</h5>
+        <a href="#confectionery">Confectionery</a>
+        <a href="#crisps">Crisps &amp; Snacks</a>
+        <a href="#drinks">Soft Drinks</a>
+        <a href="#ambient">Ambient</a>
+        <a href="#chilled">Chilled</a>
+        <a href="#frozen">Frozen</a>
+        <a href="#toiletries">Toiletries</a>
+        <a href="#household">Household &amp; Pets</a>
+        <a href="#catering">Catering</a>
+      </div>
+      <div class="ft-col">
+        <h5>Order</h5>
+        <div class="ft-store">
+          <a href="https://apps.apple.com/gb/app/north-west-wholesale/id1521642973" target="_blank"><img src="https://northwestwholesale.co.uk/images/online/AppStoreImage.png" alt="App Store" /></a>
+          <a href="https://play.google.com/store/apps/details?id=com.rnfdigital.northwestwholesale" target="_blank"><img src="https://northwestwholesale.co.uk/images/online/AppPlayStoreImage.png" alt="Google Play" /></a>
+          <a href="https://northwestwholesale.b2b.store/" target="_blank"><img src="https://northwestwholesale.co.uk/images/online/webordering.png" alt="Web Ordering" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© North West Wholesale Ltd. All rights reserved.</span>
+      <span>Redesigned concept · Built with bold typography &amp; motion.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 30));
+
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }});
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

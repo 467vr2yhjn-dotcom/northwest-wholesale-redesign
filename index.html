@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>North West Wholesale — Distributing Goods Locally, Nationally &amp; Globally</title>
+<meta name="description" content="North West Wholesale. Based in Lancashire, we distribute goods locally, nationally & worldwide. View our extensive product range now." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* ============ Brand palette ============ */
+  :root{
+    --navy:#0a2657;
+    --navy-deep:#061a3d;
+    --cyan:#2dc4f3;
+    --cyan-bright:#4dd3ff;
+    --cyan-soft:#bfeaf9;
+    --white:#ffffff;
+    --bg:#f4f7fb;
+    --ink:#0a1932;
+    --muted:#5b6a85;
+    --line:rgba(10,38,87,.08);
+    --shadow:0 30px 60px -20px rgba(10,38,87,.25);
+    --shadow-sm:0 10px 30px -10px rgba(10,38,87,.18);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter','Space Grotesk',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1280px;margin:0 auto;padding:0 32px}
+
+  /* ============ Headline typography ============ */
+  .display{
+    font-family:'Archivo Black','Inter',sans-serif;
+    font-weight:900;
+    letter-spacing:-0.025em;
+    line-height:0.95;
+    text-transform:uppercase;
+  }
+  .eyebrow{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--cyan);display:inline-block}
+
+  /* ============ Top utility bar ============ */
+  .topbar{
+    background:var(--navy-deep);
+    color:#dbe6fb;
+    font-size:13px;
+    padding:10px 0;
+    position:relative;
+    z-index:80;
+  }
+  .topbar .container{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .topbar a{display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+  .topbar a:hover{color:var(--cyan-bright)}
+  .topbar .badge{
+    background:linear-gradient(135deg,var(--cyan),var(--cyan-bright));
+    color:var(--navy-deep);font-weight:700;
+    padding:3px 10px;border-radius:30px;font-size:11px;letter-spacing:.08em;
+  }
+
+  /* ============ Sticky nav ============ */
+  .nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:saturate(160%) blur(14px);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid var(--line);
+    transition:padding .25s ease;
+  }
+  .nav .container{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px;gap:24px}
+  .nav.scrolled .container{padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{height:48px;width:auto;transition:transform .3s ease}
+  .brand:hover img{transform:scale(1.04)}
+  .menu{display:flex;align-items:center;gap:8px}
+  .menu a{
+    position:relative;
+    padding:10px 16px;border-radius:12px;
+    font-weight:600;font-size:14.5px;letter-spacing:.01em;
+    color:var(--navy);
+    transition:color .25s,background .25s;
+  }
+  .menu a::after{
+    content:"";position:absolute;left:16px;right:16px;bottom:4px;height:2px;
+    background:var(--cyan);transform:scaleX(0);transform-origin:left;
+    transition:transform .35s cubic-bezier(.7,0,.2,1);
+  }
+  .menu a:hover{color:var(--navy-deep)}
+  .menu a:hover::after{transform:scaleX(1)}
+  .cta{
+    background:var(--navy);color:#fff!important;
+    padding:12px 22px!important;border-radius:999px!important;
+    font-weight:700!important;
+    box-shadow:0 8px 24px -10px rgba(10,38,87,.6);
+    transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+  }
+  .cta:hover{background:var(--cyan);color:var(--navy-deep)!important;transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(45,196,243,.6)}
+  .cta::after{display:none!important}
+
+  .burger{display:none;background:none;border:none;cursor:pointer;width:44px;height:44px;align-items:center;justify-content:center;border-radius:12px}
+  .burger span{display:block;width:22px;height:2px;background:var(--navy);position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:var(--navy);transition:transform .3s}
+  .burger span::before{top:-7px}
+  .burger span::after{top:7px}
+
+  /* ============ Hero ============ */
+  .hero{
+    position:relative;
+    padding:80px 0 120px;
+    background:
+      radial-gradient(900px 600px at 85% 10%, rgba(45,196,243,.18), transparent 60%),
+      radial-gradient(700px 500px at -10% 100%, rgba(10,38,87,.10), transparent 60%),
+      var(--bg);
+    overflow:hidden;
+  }
+  .hero .container{position:relative;z-index:2}
+  .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+  .hero h1{font-size:clamp(48px,7vw,108px);color:var(--navy);}
+  .hero h1 .accent{
+    background:linear-gradient(120deg,var(--cyan),var(--cyan-bright) 60%,var(--navy));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    display:inline-block;
+  }
+  .hero h1 .word{display:inline-block;opacity:0;transform:translateY(28px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero h1 .word:nth-child(1){animation-delay:.05s}
+  .hero h1 .word:nth-child(2){animation-delay:.15s}
+  .hero h1 .word:nth-child(3){animation-delay:.25s}
+  .hero h1 .word:nth-child(4){animation-delay:.35s}
+  .hero h1 .word:nth-child(5){animation-delay:.45s}
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+  .hero p.lede{
+    margin-top:28px;font-size:20px;color:var(--muted);max-width:560px;
+    opacity:0;animation:rise .9s .55s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero-actions{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:rise .9s .7s cubic-bezier(.2,.7,.2,1) forwards}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 28px;border-radius:999px;font-weight:700;letter-spacing:.01em;font-size:15px;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+    cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--navy);color:#fff;box-shadow:0 18px 40px -16px rgba(10,38,87,.6)}
+  .btn-primary:hover{background:var(--cyan);color:var(--navy-deep);transform:translateY(-3px);box-shadow:0 22px 48px -16px rgba(45,196,243,.6)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  .btn-ghost:hover{transform:translateY(-3px);border-color:var(--cyan)}
+  .btn .arrow{transition:transform .25s ease}
+  .btn:hover .arrow{transform:translateX(4px)}
+
+  /* Hero visual stack */
+  .hero-visual{position:relative;height:540px}
+  .float-card{
+    position:absolute;border-radius:24px;overflow:hidden;
+    box-shadow:var(--shadow);background:#fff;
+    animation:float 7s ease-in-out infinite;
+  }
+  .float-card img{width:100%;height:100%;object-fit:cover}
+  .fc-1{width:62%;height:62%;top:0;right:0;animation-delay:0s}
+  .fc-2{width:46%;height:46%;bottom:0;left:0;animation-delay:-2.5s}
+  .fc-3{
+    width:38%;height:38%;
+    bottom:8%;right:6%;
+    background:linear-gradient(135deg,var(--navy),var(--navy-deep));
+    color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:18px;animation-delay:-4.5s;
+  }
+  .fc-3 .num{font-family:'Archivo Black',sans-serif;font-size:54px;line-height:1;color:var(--cyan-bright)}
+  .fc-3 .lbl{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#bcd1f3;margin-top:8px}
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(0deg)}
+    50%{transform:translateY(-14px) rotate(.6deg)}
+  }
+
+  /* Floating decorative shapes */
+  .blob{
+    position:absolute;border-radius:50%;filter:blur(50px);opacity:.6;z-index:1;
+    pointer-events:none;
+  }
+  .blob.a{width:380px;height:380px;background:var(--cyan-soft);top:-100px;left:-120px;animation:drift 14s ease-in-out infinite}
+  .blob.b{width:260px;height:260px;background:#ffd9e0;bottom:-80px;right:30%;animation:drift 18s ease-in-out infinite reverse}
+  @keyframes drift{
+    0%,100%{transform:translate(0,0)}
+    50%{transform:translate(30px,-20px)}
+  }
+
+  /* Marquee tagline strip below hero */
+  .ticker{
+    background:var(--navy);color:#fff;padding:22px 0;overflow:hidden;
+    border-top:1px solid rgba(255,255,255,.06);
+  }
+  .ticker-track{display:flex;gap:60px;width:max-content;animation:tickerMove 28s linear infinite}
+  .ticker-item{
+    font-family:'Archivo Black',sans-serif;font-size:30px;letter-spacing:.02em;
+    color:#fff;display:inline-flex;align-items:center;gap:24px;text-transform:uppercase;
+  }
+  .ticker-item .dot{width:14px;height:14px;border-radius:50%;background:var(--cyan-bright);display:inline-block}
+  @keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ============ Reveal-on-scroll ============ */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.show{opacity:1;transform:translateY(0)}
+  .reveal.delay-1{transition-delay:.1s}
+  .reveal.delay-2{transition-delay:.2s}
+  .reveal.delay-3{transition-delay:.3s}
+  .reveal.delay-4{transition-delay:.4s}
+
+  /* ============ Section common ============ */
+  section{padding:120px 0;position:relative}
+  .section-head{max-width:760px;margin-bottom:60px}
+  .section-head h2{font-size:clamp(40px,5vw,72px);color:var(--navy);margin-top:18px}
+  .section-head p{margin-top:22px;font-size:18px;color:var(--muted);max-width:620px}
+
+  /* ============ About / Stats ============ */
+  .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+  .about-photos{position:relative;height:520px}
+  .about-photos img{
+    position:absolute;border-radius:24px;object-fit:cover;box-shadow:var(--shadow);
+  }
+  .about-photos .p1{width:70%;height:75%;top:0;left:0}
+  .about-photos .p2{width:55%;height:55%;bottom:0;right:0;border:6px solid var(--bg)}
+  .about-text p{font-size:17px;color:var(--muted);margin-top:16px;line-height:1.75}
+
+  .stats{
+    margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  }
+  .stat{
+    background:#fff;border-radius:20px;padding:28px 24px;
+    box-shadow:var(--shadow-sm);border:1px solid var(--line);
+    transition:transform .35s ease,box-shadow .35s ease;
+  }
+  .stat:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .stat .num{font-family:'Archivo Black',sans-serif;font-size:46px;color:var(--navy);line-height:1}
+  .stat .num .unit{font-size:22px;color:var(--cyan);margin-left:4px}
+  .stat .lbl{margin-top:10px;font-size:13.5px;color:var(--muted);letter-spacing:.03em}
+
+  /* ============ Services trio ============ */
+  .services{background:linear-gradient(180deg,var(--bg) 0%,#eaf1fa 100%)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .svc{
+    background:#fff;border-radius:var(--radius);padding:36px;border:1px solid var(--line);
+    box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+    transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease;
+  }
+  .svc::before{
+    content:"";position:absolute;inset:auto -40% -60% auto;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,196,243,.16),transparent 70%);
+    transition:transform .6s ease;
+  }
+  .svc:hover{transform:translateY(-10px);box-shadow:var(--shadow)}
+  .svc:hover::before{transform:translate(-40px,-40px) scale(1.4)}
+  .svc-num{
+    font-family:'Archivo Black',sans-serif;font-size:14px;color:var(--cyan);letter-spacing:.18em;
+  }
+  .svc h3{font-size:32px;margin-top:14px;color:var(--navy);letter-spacing:-0.01em}
+  .svc p{margin-top:14px;color:var(--muted);font-size:15.5px}
+  .svc .icon{
+    width:64px;height:64px;border-radius:18px;
+    background:linear-gradient(135deg,var(--navy),var(--navy-deep));
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    margin-bottom:22px;transition:transform .4s ease, background .4s ease;
+  }
+  .svc:hover .icon{transform:rotate(-8deg) scale(1.05);background:linear-gradient(135deg,var(--cyan),var(--cyan-bright));color:var(--navy-deep)}
+  .svc .link{
+    margin-top:24px;display:inline-flex;align-items:center;gap:8px;
+    color:var(--navy);font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;
+  }
+  .svc .link svg{transition:transform .25s ease}
+  .svc:hover .link svg{transform:translateX(6px)}
+
+  /* ============ Categories preview ============ */
+  .cats-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .cat{
+    position:relative;border-radius:22px;overflow:hidden;
+    background:linear-gradient(160deg,var(--navy),var(--navy-deep));
+    color:#fff;padding:28px;min-height:200px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    transition:transform .4s ease,box-shadow .4s ease;
+    box-shadow:var(--shadow-sm);
+  }
+  .cat::after{
+    content:"";position:absolute;inset:auto -30% -50% auto;width:240px;height:240px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,196,243,.35),transparent 70%);transition:transform .6s ease;
+  }
+  .cat:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+  .cat:hover::after{transform:translate(-20px,-20px) scale(1.3)}
+  .cat .tag{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan-bright);font-weight:700}
+  .cat h4{font-size:28px;margin-top:6px;letter-spacing:-.01em;line-height:1.1}
+  .cat .go{
+    align-self:flex-start;margin-top:18px;
+    width:46px;height:46px;border-radius:50%;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    transition:background .25s ease,transform .25s ease;
+  }
+  .cat:hover .go{background:var(--cyan);color:var(--navy-deep);transform:rotate(-45deg)}
+  /* Color variants */
+  .cat.v1{background:linear-gradient(160deg,#e85f7a,#c93a5b)}
+  .cat.v2{background:linear-gradient(160deg,#f8a951,#e26d2c)}
+  .cat.v3{background:linear-gradient(160deg,#2dc4f3,#0a86b8)}
+  .cat.v4{background:linear-gradient(160deg,#5fcf80,#2f8d4c)}
+  .cat.v5{background:linear-gradient(160deg,#8ad6f0,#3a9ecd)}
+  .cat.v6{background:linear-gradient(160deg,#7c8df0,#4051c2)}
+  .cat.v7{background:linear-gradient(160deg,#f5d35a,#d09c1a)}
+  .cat.v8{background:linear-gradient(160deg,#b07cef,#6b3ec2)}
+  .cat.v9{background:linear-gradient(160deg,#0a2657,#061a3d)}
+
+  /* ============ Supplier marquee ============ */
+  .suppliers{background:#fff;padding:90px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .suppliers-head{text-align:center;margin-bottom:50px}
+  .suppliers-head h3{font-size:30px;color:var(--navy);font-weight:800;letter-spacing:-.01em}
+  .suppliers-head p{color:var(--muted);margin-top:8px}
+  .logo-marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);position:relative}
+  .logo-track{display:flex;gap:60px;width:max-content;align-items:center;animation:tickerMove 35s linear infinite}
+  .logo-track img{height:72px;width:auto;filter:grayscale(20%);opacity:.9;transition:filter .3s ease,opacity .3s ease,transform .3s ease}
+  .logo-track img:hover{filter:none;opacity:1;transform:scale(1.08)}
+
+  /* ============ Online ordering / App ============ */
+  .app-section{
+    background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 60%,#0e3a82 100%);
+    color:#fff;border-radius:0;
+    position:relative;overflow:hidden;
+  }
+  .app-section::before{
+    content:"";position:absolute;inset:auto -10% -40% auto;width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,196,243,.32),transparent 70%);
+  }
+  .app-section::after{
+    content:"";position:absolute;inset:-30% auto auto -10%;width:400px;height:400px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,196,243,.15),transparent 70%);
+  }
+  .app-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+  .app-section .eyebrow{color:var(--cyan-bright)}
+  .app-section h2{font-size:clamp(40px,5vw,68px);color:#fff;margin-top:16px}
+  .app-section p{color:#cfdcf3;margin-top:18px;max-width:520px}
+  .features{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .feat{display:flex;align-items:flex-start;gap:12px;font-size:15px;color:#dfe8f8}
+  .feat .tick{
+    width:24px;height:24px;border-radius:50%;background:var(--cyan);color:var(--navy-deep);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:900;font-size:13px;
+  }
+  .store-row{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+  .store-row a img{height:54px;width:auto;transition:transform .25s ease}
+  .store-row a:hover img{transform:translateY(-4px)}
+  .phone-mock{position:relative;display:flex;align-items:center;justify-content:center;min-height:520px}
+  .phone-mock .phone-img{
+    max-width:340px;border-radius:36px;
+    box-shadow:0 50px 90px -30px rgba(0,0,0,.5),0 30px 60px -20px rgba(45,196,243,.3);
+    transform:rotate(-3deg);
+    animation:phoneFloat 8s ease-in-out infinite;
+  }
+  @keyframes phoneFloat{
+    0%,100%{transform:rotate(-3deg) translateY(0)}
+    50%{transform:rotate(-1deg) translateY(-14px)}
+  }
+  .phone-glow{
+    position:absolute;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,196,243,.5),transparent 70%);
+    filter:blur(30px);z-index:-1;
+  }
+
+  /* ============ Ad rotator / promos ============ */
+  .promos{background:var(--bg)}
+  .promo-stage{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    background:var(--navy);box-shadow:var(--shadow);
+    aspect-ratio:16/6;
+  }
+  .promo-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+  .promo-slide.active{opacity:1}
+  .promo-slide img{width:100%;height:100%;object-fit:cover}
+  .promo-dots{display:flex;justify-content:center;gap:10px;margin-top:24px}
+  .promo-dots button{
+    width:36px;height:6px;border-radius:6px;border:none;cursor:pointer;
+    background:rgba(10,38,87,.18);transition:background .25s ease,width .25s ease;
+  }
+  .promo-dots button.active{background:var(--navy);width:64px}
+
+  /* ============ Contact ============ */
+  .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:stretch}
+  .contact-card{
+    background:#fff;border-radius:var(--radius);border:1px solid var(--line);
+    box-shadow:var(--shadow-sm);padding:42px;
+  }
+  .contact-card h3{font-size:30px;color:var(--navy);letter-spacing:-.01em}
+  .form{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form .full{grid-column:1 / -1}
+  .field label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .field input,.field textarea{
+    width:100%;border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;font:inherit;color:var(--ink);background:#fafcff;
+    transition:border-color .25s,box-shadow .25s,background .25s;
+  }
+  .field input:focus,.field textarea:focus{
+    outline:none;border-color:var(--cyan);
+    box-shadow:0 0 0 4px rgba(45,196,243,.15);background:#fff;
+  }
+  .field textarea{min-height:120px;resize:vertical}
+  .contact-card .btn{margin-top:6px}
+  .contact-info{
+    background:linear-gradient(160deg,var(--navy),var(--navy-deep));color:#fff;
+    border-radius:var(--radius);padding:42px;display:flex;flex-direction:column;justify-content:space-between;
+    position:relative;overflow:hidden;
+  }
+  .contact-info::before{
+    content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,196,243,.25),transparent 70%);
+    top:-100px;right:-80px;
+  }
+  .contact-info h4{font-size:24px;color:#fff;letter-spacing:-.01em}
+  .info-row{margin-top:18px;display:flex;gap:14px;align-items:flex-start}
+  .info-row .ico{
+    width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.08);
+    display:flex;align-items:center;justify-content:center;color:var(--cyan-bright);flex-shrink:0;
+  }
+  .info-row span{color:#dfe8f8;font-size:15px;line-height:1.5}
+  .map-wrap{
+    margin-top:22px;border-radius:18px;overflow:hidden;height:200px;
+    border:1px solid rgba(255,255,255,.12);
+  }
+  .map-wrap iframe{width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.8)}
+
+  /* ============ Footer ============ */
+  footer{background:var(--navy-deep);color:#bcd1f3;padding:80px 0 30px;position:relative;overflow:hidden}
+  .ft-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+  .ft-brand img{height:54px;filter:brightness(0) invert(1);margin-bottom:18px}
+  .ft-brand p{font-size:14px;color:#9fb4d6;max-width:320px;line-height:1.7}
+  .ft-col h5{color:#fff;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px;font-weight:700}
+  .ft-col a{display:block;font-size:14px;margin-bottom:10px;color:#bcd1f3;transition:color .2s,padding .2s}
+  .ft-col a:hover{color:var(--cyan-bright);padding-left:5px}
+  .ft-bottom{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px;color:#7a8eb0}
+  .ft-store{display:flex;gap:12px;flex-wrap:wrap}
+  .ft-store img{height:42px}
+
+  /* ============ Responsive ============ */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero-visual{height:420px;margin-top:20px}
+    .about-grid{grid-template-columns:1fr;gap:60px}
+    .about-photos{height:420px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .svc-grid{grid-template-columns:1fr;gap:18px}
+    .cat-grid{grid-template-columns:repeat(2,1fr)}
+    .app-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+    .ft-grid{grid-template-columns:1fr 1fr;gap:32px}
+    .menu{display:none}
+    .burger{display:inline-flex}
+    .menu.open{
+      display:flex;position:absolute;top:100%;left:0;right:0;
+      background:#fff;flex-direction:column;align-items:stretch;gap:0;
+      padding:14px 16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm);
+    }
+    .menu.open a{padding:14px 14px;border-radius:10px}
+    .menu.open a::after{display:none}
+  }
+  @media (max-width:640px){
+    section{padding:80px 0}
+    .container{padding:0 22px}
+    .cat-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .form{grid-template-columns:1fr}
+    .ft-grid{grid-template-columns:1fr}
+    .promo-stage{aspect-ratio:1/1}
+    .ticker-item{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ====================== TOP UTILITY BAR ====================== -->
+<div class="topbar">
+  <div class="container">
+    <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+      <a href="tel:+441704320600"><span>&#9742;</span> +44 1704 320600</a>
+      <a href="mailto:sales@northwestwholesale.co.uk"><span>&#9993;</span> sales@northwestwholesale.co.uk</a>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <span class="badge">Lancashire · Est. UK</span>
+      <a href="https://northwestwholesale.b2b.store/" target="_blank">Order online &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== NAV ====================== -->
+<header class="nav" id="nav">
+  <div class="container">
+    <a href="#" class="brand">
+      <img src="https://northwestwholesale.co.uk/images/logo/NWW.png" alt="North West Wholesale" />
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#categories">Products</a>
+      <a href="#app">Online Ordering</a>
+      <a href="products.html">Product Range</a>
+      <a href="#contact" class="cta">Get a Quote</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+
+<!-- ====================== HERO ====================== -->
+<section class="hero">
+  <span class="blob a"></span>
+  <span class="blob b"></span>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Independent Wholesale · Lancashire</span>
+        <h1 class="display" style="margin-top:18px">
+          <span class="word">Distributing</span>
+          <span class="word">goods</span>
+          <span class="word"><span class="accent">locally,</span></span>
+          <span class="word">nationally</span>
+          <span class="word">&amp; globally.</span>
+        </h1>
+        <p class="lede">
+          From a 150,000&nbsp;sq&nbsp;ft warehouse 15 miles from Liverpool docks,
+          North West Wholesale supplies independent retailers, convenience stores
+          and food outlets with confectionery, snacks, drinks, grocery and catering ranges.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Start an order <span class="arrow">&rarr;</span></a>
+          <a href="products.html" class="btn btn-ghost">Browse the range</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="float-card fc-1">
+          <img src="https://northwestwholesale.co.uk/images/aboutus/Forklift.jpg" alt="Forklift in warehouse" />
+        </div>
+        <div class="float-card fc-2">
+          <img src="https://northwestwholesale.co.uk/images/retail/picking-photo.jpg" alt="Pickers in warehouse" />
+        </div>
+        <div class="float-card fc-3">
+          <div>
+            <div class="num">24/7</div>
+            <div class="lbl">Online ordering</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== TICKER / TAGLINE STRIP ====================== -->
+<div class="ticker">
+  <div class="ticker-track">
+    <!-- Duplicate items for seamless loop -->
+    <span class="ticker-item">Confectionery <span class="dot"></span> Crisps &amp; Snacks <span class="dot"></span> Soft Drinks <span class="dot"></span> Ambient <span class="dot"></span> Chilled <span class="dot"></span> Frozen <span class="dot"></span> Toiletries <span class="dot"></span> Household &amp; Pets <span class="dot"></span> Catering <span class="dot"></span></span>
+    <span class="ticker-item">Confectionery <span class="dot"></span> Crisps &amp; Snacks <span class="dot"></span> Soft Drinks <span class="dot"></span> Ambient <span class="dot"></span> Chilled <span class="dot"></span> Frozen <span class="dot"></span> Toiletries <span class="dot"></span> Household &amp; Pets <span class="dot"></span> Catering <span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- ====================== ABOUT + STATS ====================== -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-photos reveal">
+        <img src="https://northwestwholesale.co.uk/images/aboutus/Forklift.jpg" alt="Warehouse" class="p1" />
+        <img src="https://northwestwholesale.co.uk/images/aboutus/Mcvities.jpg" alt="Stock" class="p2" />
+      </div>
+      <div class="about-text reveal delay-1">
+        <span class="eyebrow">Who we are</span>
+        <h2 class="display" style="font-size:clamp(38px,5vw,64px);margin-top:18px;color:var(--navy)">An independent wholesaler<br/>built for <span style="color:var(--cyan)">independents.</span></h2>
+        <p>We're an independently owned delivered wholesale business catering to independent retailers, convenience stores and food outlets. We run our own small fleet of vans for deliveries, while many of our customers click and collect from our depot in Burscough, Lancashire.</p>
+        <p>The other side of our business is purchasing short-dated, clearance and residual stock lots across grocery, ambient, chilled, frozen, soft drinks, confectionery, toiletries, household and catering — buying direct from the manufacturers so we can deliver the best prices to our customers.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="num" data-count="150000">150,000<span class="unit">sq ft</span></div><div class="lbl">Warehouse footprint</div></div>
+      <div class="stat reveal delay-1"><div class="num" data-count="15">15<span class="unit">mi</span></div><div class="lbl">From Liverpool docks</div></div>
+      <div class="stat reveal delay-2"><div class="num" data-count="9">9<span class="unit">+</span></div><div class="lbl">Product categories</div></div>
+      <div class="stat reveal delay-3"><div class="num">24<span class="unit">/7</span></div><div class="lbl">Online &amp; app ordering</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SERVICES ====================== -->
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2 class="display">Three sides<br/>of our business.</h2>
+      <p>Retail supply, global export and 24/7 online ordering — all powered by a state-of-the-art warehouse and a buying group that gives our customers the keenest prices.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal">
+        <div class="icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        </div>
+        <div class="svc-num">01 · Retail</div>
+        <h3>Independent retail supply.</h3>
+        <p>Extensive range at the most competitive prices, with new range listings and access to the newest products on the market — built around independent retailers.</p>
+        <a href="#contact" class="link">Talk to us <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="svc reveal delay-1">
+        <div class="icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        </div>
+        <div class="svc-num">02 · Export</div>
+        <h3>Global shipping, optimised.</h3>
+        <p>15 miles from Liverpool docks. A 150,000&nbsp;sq&nbsp;ft yard with twin loading bays, container hand-balling, labeling and re-palletising — seasoned professionals on every payload.</p>
+        <a href="#contact" class="link">Ship with us <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="svc reveal delay-2">
+        <div class="icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>
+        </div>
+        <div class="svc-num">03 · Online Ordering</div>
+        <h3>24/7 in your pocket.</h3>
+        <p>A 24/7 online ordering website and mobile app tailored to your needs. Predictive search, delivered or click &amp; collect, optimised on any device, tailored promotions.</p>
+        <a href="#app" class="link">Get the app <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== CATEGORIES PREVIEW ====================== -->
+<section id="categories">
+  <div class="container">
+    <div class="cats-head">
+      <div class="reveal">
+        <span class="eyebrow">Product Range</span>
+        <h2 class="display" style="font-size:clamp(38px,5vw,64px);margin-top:18px;color:var(--navy)">Nine categories.<br/>One supplier.</h2>
+      </div>
+      <a href="products.html" class="btn btn-primary reveal delay-1">See full range <span class="arrow">&rarr;</span></a>
+    </div>
+    <div class="cat-grid">
+      <a href="products.html#confectionery" class="cat v1 reveal"><div><span class="tag">Sweet stuff</span><h4>Confectionery</h4></div><div class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div></a>
+      <a href="products.html#crisps" class="cat v2 reveal delay-1"><div><span class="tag">Savoury</span><h4>Crisps &amp; Snacks</h4></div><div class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div></a>
+      <a href="products.html#drinks" class="cat v3 reveal delay-2"><div><span class="tag">Refreshment</span><h4>Soft Drinks</h4></div><div class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div></a>
+      <a href="products.html#ambient" class="cat v4 reveal"><div><span class="tag">Cupboard</span><h4>Groceries · Ambient</h4></div><div class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div></a>
+      <a href="products.html#chilled" class="cat v5 reveal delay-1"><div><span class="tag">Fresh</span><h4>Groceries · Chilled</h4></div><div class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div></a>
+      <a href="products.html#frozen" class="cat v6 reveal delay-2"><div><span class="tag">Sub-zero</span><h4>Groceries · Frozen</h4></div><div class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div></a>
+      <a href="products.html#toiletries" class="cat v7 reveal"><div><span class="tag">Personal care</span><h4>Toiletries</h4></div><div class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div></a>
+      <a href="products.html#household" class="cat v8 reveal delay-1"><div><span class="tag">Home</span><h4>Household &amp; Pets</h4></div><div class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div></a>
+      <a href="products.html#catering" class="cat v9 reveal delay-2"><div><span class="tag">Trade</span><h4>Catering</h4></div><div class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SUPPLIER MARQUEE ====================== -->
+<section class="suppliers" style="padding-top:90px;padding-bottom:90px">
+  <div class="container">
+    <div class="suppliers-head reveal">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">Trusted partners</span>
+      <h3 style="margin-top:14px">Stocking the brands you know.</h3>
+      <p>Buying direct from manufacturers — passing the saving on to you.</p>
+    </div>
+  </div>
+  <div class="logo-marquee">
+    <div class="logo-track">
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/COKE_EURO_LOGO_FINAL_RED.jpg" alt="Coca-Cola" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/Kellanova.jpg" alt="Kellanova" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/SwizzelsLogo.jpg" alt="Swizzels" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/agbarr.jpg" alt="AG Barr" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/boost.jpg" alt="Boost" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/britvic2025.jpg" alt="Britvic" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/carabao.jpg" alt="Carabao" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/lrs.jpg" alt="LRS" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/mars.jpg" alt="Mars" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/mondelez.jpg" alt="Mondelez" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/nestle.jpg" alt="Nestle" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/walkers.jpg" alt="Walkers" />
+      <!-- duplicate set for seamless loop -->
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/COKE_EURO_LOGO_FINAL_RED.jpg" alt="Coca-Cola" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/Kellanova.jpg" alt="Kellanova" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/SwizzelsLogo.jpg" alt="Swizzels" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/agbarr.jpg" alt="AG Barr" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/boost.jpg" alt="Boost" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/britvic2025.jpg" alt="Britvic" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/carabao.jpg" alt="Carabao" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/lrs.jpg" alt="LRS" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/mars.jpg" alt="Mars" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/mondelez.jpg" alt="Mondelez" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/nestle.jpg" alt="Nestle" />
+      <img src="https://northwestwholesale.co.uk/images/suppliers/logos/walkers.jpg" alt="Walkers" />
+    </div>
+  </div>
+</section>
+
+<!-- ====================== ONLINE ORDERING / APP ====================== -->
+<section id="app" class="app-section">
+  <div class="container">
+    <div class="app-grid">
+      <div class="reveal">
+        <span class="eyebrow">Online ordering</span>
+        <h2 class="display">Ordering<br/>in your pocket.</h2>
+        <p>A 24/7 online ordering website and mobile app, tailored to suit our customers' needs. Built for any device, with the latest security and tailored promotional activity for your business.</p>
+        <div class="features">
+          <div class="feat"><span class="tick">&#10003;</span><span>Predictive search with autocomplete</span></div>
+          <div class="feat"><span class="tick">&#10003;</span><span>Delivered &amp; Click and Collect</span></div>
+          <div class="feat"><span class="tick">&#10003;</span><span>Optimised on any device</span></div>
+          <div class="feat"><span class="tick">&#10003;</span><span>Enhanced security</span></div>
+          <div class="feat"><span class="tick">&#10003;</span><span>Tailored promotions</span></div>
+          <div class="feat"><span class="tick">&#10003;</span><span>Buying group power</span></div>
+        </div>
+        <div class="store-row">
+          <a href="https://apps.apple.com/gb/app/north-west-wholesale/id1521642973" target="_blank"><img src="https://northwestwholesale.co.uk/images/online/AppStoreImage.png" alt="App Store" /></a>
+          <a href="https://play.google.com/store/apps/details?id=com.rnfdigital.northwestwholesale" target="_blank"><img src="https://northwestwholesale.co.uk/images/online/AppPlayStoreImage.png" alt="Google Play" /></a>
+          <a href="https://northwestwholesale.b2b.store/" target="_blank"><img src="https://northwestwholesale.co.uk/images/online/webordering.png" alt="Web Ordering" /></a>
+        </div>
+      </div>
+      <div class="phone-mock reveal delay-2">
+        <div class="phone-glow"></div>
+        <img class="phone-img" src="https://northwestwholesale.co.uk/images/online/phone-app.jpg" alt="North West Wholesale app on a phone" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== PROMO / AD ROTATOR ====================== -->
+<section class="promos">
+  <div class="container">
+    <div class="section-head reveal" style="text-align:center;margin-left:auto;margin-right:auto">
+      <span class="eyebrow" style="justify-content:center;display:inline-flex">This month's promos</span>
+      <h2 class="display" style="font-size:clamp(34px,4.5vw,56px)">Featured trade deals.</h2>
+    </div>
+    <div class="promo-stage reveal" id="promoStage">
+      <div class="promo-slide active"><img src="https://www.sugro.co.uk/images/adrotator/_northwestwholesaleltd/Top_1767_18-05-2026_RH_AMAR_MUTTI_TOP__RH_AMAR.jpg" alt="Mutti" /></div>
+      <div class="promo-slide"><img src="https://www.sugro.co.uk/images/adrotator/_northwestwholesaleltd/Top_1093_09-04-2026_PRINGLES_BK_TOP__PRINGLES.jpg" alt="Pringles" /></div>
+      <div class="promo-slide"><img src="https://www.sugro.co.uk/images/adrotator/_northwestwholesaleltd/Top_1267_12-05-2026_NESTLE_P_SIX__NESTLE.jpg" alt="Nestle" /></div>
+      <div class="promo-slide"><img src="https://www.sugro.co.uk/images/adrotator/_northwestwholesaleltd/Top_1096_04-03-2026_Swizzles_Cherry__Swizzles.jpg" alt="Swizzels" /></div>
+    </div>
+    <div class="promo-dots" id="promoDots">
+      <button class="active" data-i="0" aria-label="Slide 1"></button>
+      <button data-i="1" aria-label="Slide 2"></button>
+      <button data-i="2" aria-label="Slide 3"></button>
+      <button data-i="3" aria-label="Slide 4"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== CONTACT ====================== -->
+<section id="contact" style="background:#eef3fa">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Get in touch</span>
+      <h2 class="display">Let's stock<br/>your shelves.</h2>
+      <p>Call, email or send us a message. Our team will be in touch to talk pricing, ranges and delivery.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>Send us a message</h3>
+        <form class="form" onsubmit="event.preventDefault();this.querySelector('button').innerText='Sent ✓';this.querySelector('button').style.background='var(--cyan)';this.querySelector('button').style.color='var(--navy-deep)';">
+          <div class="field"><label>Name</label><input type="text" required placeholder="Your name" /></div>
+          <div class="field"><label>Email</label><input type="email" required placeholder="you@business.co.uk" /></div>
+          <div class="field"><label>Telephone</label><input type="tel" placeholder="+44 …" /></div>
+          <div class="field"><label>Subject</label><input type="text" placeholder="What's it about?" /></div>
+          <div class="field full"><label>Details</label><textarea placeholder="Tell us about your business and what you'd like to source…"></textarea></div>
+          <div class="full"><button type="submit" class="btn btn-primary">Send message <span class="arrow">&rarr;</span></button></div>
+        </form>
+      </div>
+      <div class="contact-info reveal delay-1">
+        <div style="position:relative;z-index:1">
+          <h4>North West Wholesale Ltd</h4>
+          <div class="info-row">
+            <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s-8-7.5-8-13a8 8 0 0 1 16 0c0 5.5-8 13-8 13z"/><circle cx="12" cy="9" r="3"/></svg></div>
+            <span>Unit 8, Seafire Business Park<br/>Seafire Way, Burscough<br/>Lancashire, L40 8AH</span>
+          </div>
+          <div class="info-row">
+            <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6 6l1.27-1.36a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <span><a href="tel:+441704320600" style="color:#fff">+44 1704 320600</a></span>
+          </div>
+          <div class="info-row">
+            <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+            <span><a href="mailto:sales@northwestwholesale.co.uk" style="color:#fff">sales@northwestwholesale.co.uk</a></span>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1129.466000084725!2d-2.861492490463685!3d53.59608873021017!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487b17640fce77bb%3A0xdf2950d922f97a46!2sSeafire%20Business%20Park!5e1!3m2!1sen!2suk!4v1702551337841!5m2!1sen!2suk" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== FOOTER ====================== -->
+<footer>
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <img src="https://northwestwholesale.co.uk/images/logo/NWW.png" alt="North West Wholesale" />
+        <p>Independently owned delivered wholesale business based in Lancashire — supplying independent retail, convenience and food outlets, with full export capability from Liverpool docks.</p>
+      </div>
+      <div class="ft-col">
+        <h5>Pages</h5>
+        <a href="#about">About</a>
+        <a href="#services">Retail</a>
+        <a href="#services">Export</a>
+        <a href="products.html">Product Range</a>
+        <a href="#app">Online Ordering</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+      <div class="ft-col">
+        <h5>Categories</h5>
+        <a href="products.html#confectionery">Confectionery</a>
+        <a href="products.html#crisps">Crisps &amp; Snacks</a>
+        <a href="products.html#drinks">Soft Drinks</a>
+        <a href="products.html#ambient">Ambient</a>
+        <a href="products.html#chilled">Chilled</a>
+        <a href="products.html#frozen">Frozen</a>
+        <a href="products.html#toiletries">Toiletries</a>
+        <a href="products.html#household">Household &amp; Pets</a>
+        <a href="products.html#catering">Catering</a>
+      </div>
+      <div class="ft-col">
+        <h5>Order</h5>
+        <div class="ft-store" style="flex-direction:column;align-items:flex-start">
+          <a href="https://apps.apple.com/gb/app/north-west-wholesale/id1521642973" target="_blank"><img src="https://northwestwholesale.co.uk/images/online/AppStoreImage.png" alt="App Store" /></a>
+          <a href="https://play.google.com/store/apps/details?id=com.rnfdigital.northwestwholesale" target="_blank"><img src="https://northwestwholesale.co.uk/images/online/AppPlayStoreImage.png" alt="Google Play" /></a>
+          <a href="https://northwestwholesale.b2b.store/" target="_blank"><img src="https://northwestwholesale.co.uk/images/online/webordering.png" alt="Web Ordering" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© North West Wholesale Ltd. All rights reserved.</span>
+      <span>Redesigned concept · Built with bold typography &amp; motion.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ====================== SCRIPTS ====================== -->
+<script>
+  // Sticky nav shadow on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Mobile menu toggle
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }});
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Count-up animation for stats with data-count
+  const counters = document.querySelectorAll('.stat .num[data-count]');
+  const countObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.count, 10);
+      const unit = el.querySelector('.unit') ? el.querySelector('.unit').outerHTML : '';
+      let v = 0;
+      const dur = 1800;
+      const start = performance.now();
+      function tick(now){
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        v = Math.floor(eased * target);
+        el.innerHTML = v.toLocaleString() + unit;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      countObserver.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(el => countObserver.observe(el));
+
+  // Promo rotator
+  const slides = document.querySelectorAll('.promo-slide');
+  const dots = document.querySelectorAll('#promoDots button');
+  let promoIndex = 0;
+  function goPromo(i){
+    slides.forEach((s,idx)=>s.classList.toggle('active', idx===i));
+    dots.forEach((d,idx)=>d.classList.toggle('active', idx===i));
+    promoIndex = i;
+  }
+  dots.forEach(d => d.addEventListener('click', () => goPromo(parseInt(d.dataset.i,10))));
+  setInterval(() => goPromo((promoIndex + 1) % slides.length), 4500);
+</script>
+
+</body>
+</html>
